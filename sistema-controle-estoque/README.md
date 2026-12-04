@@ -1,91 +1,159 @@
 # Sistema de Controle de Estoque
 
-Aplicação web acadêmica para gerenciamento de produtos, locais de armazenamento e movimentações de estoque. O projeto possui frontend em React e backend em Node.js/Express, com persistência em MySQL.
+Aplicação web acadêmica para gerenciamento de produtos, locais de armazenamento e movimentações de estoque. O sistema possui frontend desenvolvido em React e backend em Node.js com Express, utilizando MySQL para persistência dos dados.
 
-## Funcionalidades identificadas no código
+## Tecnologias utilizadas
 
-- Autenticação de usuários com JWT e controle de rotas protegidas.
-- Cadastro, edição, desativação e reativação de produtos.
-- Busca de produtos e consulta de detalhes, histórico e auditoria.
-- Registro e consulta de movimentações de estoque.
-- Gerenciamento de linhas/categorias de produtos e locais de armazenamento.
-- Consulta de freezers e resumo de armazenamento.
-- Gerenciamento de usuários, ativação/desativação e alteração de senha.
-- Relatórios de entradas e saídas, movimentações por funcionário, registros completos e tentativas de login.
-- Exportação de dados para CSV no frontend.
-- Modo de operação em uma máquina ou em duas máquinas (servidor e cliente), com encaminhamento das requisições da máquina cliente para a servidora por hostname.
-
-## Tecnologias
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
 
 **Frontend:** React 18, React DOM, React Router, Vite e JavaScript.
 
-**Backend:** Node.js, Express 4, MySQL2, bcrypt, JSON Web Token, CORS, dotenv, express-rate-limit, Helmet e http-proxy-middleware.
+**Backend:** Node.js, Express 4, MySQL2, bcrypt, JSON Web Token (JWT), CORS, dotenv, express-rate-limit, Helmet e http-proxy-middleware.
 
-## Estrutura
+## Funcionalidades
+
+As principais funcionalidades identificadas no projeto são:
+
+- **Autenticação:** login de usuários com JWT e controle de rotas protegidas.
+- **Produtos:** cadastro, edição, desativação, reativação, busca e consulta de detalhes.
+- **Movimentações:** registro e consulta de entradas e saídas de estoque.
+- **Organização:** gerenciamento de linhas e categorias de produtos e locais de armazenamento.
+- **Armazenamento:** consulta de freezers e resumo das informações de armazenamento.
+- **Usuários:** gerenciamento de usuários, ativação, desativação e alteração de senha.
+- **Histórico e auditoria:** consulta de históricos e registros relacionados às operações.
+- **Relatórios:** entradas e saídas, movimentações por funcionário, registros completos e tentativas de login.
+- **Exportação:** geração de arquivos CSV pelo frontend.
+
+## Arquitetura do sistema
+
+O projeto utiliza uma arquitetura dividida em frontend e backend:
+
+1. **Frontend:** interface desenvolvida em React, responsável pela interação com o usuário.
+2. **Backend:** API desenvolvida com Node.js e Express, responsável pelas regras de negócio, autenticação e processamento das requisições.
+3. **Banco de dados:** MySQL, utilizado para persistência das informações.
+
+O frontend se comunica com o backend por meio de requisições HTTP, utilizando as rotas da API.
+
+### Estrutura do projeto
 
 ```text
-backend/
-  src/
-    config/
-    controllers/
-    middleware/
-    routes/
-    scripts/
-    utils/
-  package.json
-  .env.example
-frontend/
-  src/
-    api/
-    components/
-    context/
-    pages/
-    utils/
-  package.json
-  vite.config.js
+sistema-controle-estoque/
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── scripts/
+│   │   ├── utils/
+│   │   └── server.js
+│   ├── .env.example
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── .gitignore
+└── README.md
 ```
 
-## Configuração local
+## Como executar o projeto
 
-O pacote recebido não inclui um dump ou script completo para criação do schema MySQL. É necessário obter/preparar o schema compatível antes de executar a aplicação.
+### Pré-requisitos
 
-1. Instale Node.js e MySQL.
-2. Configure o banco de dados e suas tabelas usando o schema correspondente ao projeto.
-3. Copie `backend/.env.example` para `backend/.env` e preencha os dados do MySQL e o segredo JWT.
-4. Instale as dependências do frontend e gere o build:
+- Node.js e npm instalados.
+- MySQL instalado e configurado.
+- Banco de dados com o schema compatível com o projeto.
 
-   ```bash
-   cd frontend
-   npm install
-   npm run build
-   ```
+**Importante:** o repositório não inclui um dump ou script completo para criação do schema MySQL. É necessário obter ou preparar a estrutura do banco de dados antes de executar a aplicação.
 
-5. Instale as dependências do backend e inicie o servidor:
+### 1. Configuração do backend
 
-   ```bash
-   cd ../backend
-   npm install
-   npm start
-   ```
+Entre na pasta `backend` e configure as variáveis de ambiente:
 
-A aplicação backend serve os arquivos estáticos de `frontend/dist`. Para desenvolvimento separado, execute `npm run dev` no frontend; o Vite está configurado para encaminhar `/api` e `/modo` para `http://localhost:3000`.
+```bash
+cd backend
+```
 
-## Operação em duas máquinas
+Copie o arquivo `.env.example` para `.env` e preencha as configurações necessárias do MySQL e o segredo JWT.
 
-O arquivo `backend/src/config/modo.js` determina o papel da máquina usando `SERVER_HOSTNAME`:
+Instale as dependências:
 
-- **Uma máquina:** deixe `SERVER_HOSTNAME` vazio; o processo assume o modo servidor e utiliza o MySQL local.
-- **Duas máquinas:** configure o hostname da máquina servidora em `SERVER_HOSTNAME` nas duas instalações. A máquina cliente encaminha as requisições `/api` para a servidora pelo hostname. A servidora precisa permanecer ligada e acessível na rede.
+```bash
+npm install
+```
 
-A resolução do hostname deve funcionar entre as máquinas. A configuração de rede e o firewall precisam permitir a comunicação na porta definida em `SERVER_PORT`/`PORT`.
+### 2. Configuração do frontend
 
-## Segurança e publicação
+Em outro terminal, entre na pasta `frontend`:
 
-- Nunca publique `.env`, credenciais, tokens JWT ou dados reais do banco.
-- Use `.env.example` apenas como modelo, com valores fictícios.
-- O script `src/scripts/criar-admin.js` solicita os dados do administrador no terminal; execute-o apenas em ambiente confiável.
-- O schema do banco não acompanha este pacote, então não inclua dumps com dados reais no repositório público.
+```bash
+cd frontend
+npm install
+```
 
-## Escopo
+Para gerar a versão de produção:
 
-Este README descreve os arquivos presentes na versão recebida para organização do portfólio. O projeto não inclui, neste pacote, o schema completo do banco de dados.
+```bash
+npm run build
+```
+
+### 3. Inicialização
+
+Na pasta `backend`, execute:
+
+```bash
+npm start
+```
+
+O backend serve os arquivos estáticos gerados pelo frontend em `frontend/dist`.
+
+Para desenvolvimento separado, execute na pasta `frontend`:
+
+```bash
+npm run dev
+```
+
+O Vite está configurado para encaminhar as requisições `/api` e `/modo` para `http://localhost:3000`.
+
+## Operação em uma ou duas máquinas
+
+O sistema permite dois modos de operação, definidos pela configuração em `backend/src/config/modo.js`, utilizando a variável `SERVER_HOSTNAME`.
+
+**Uma máquina:**
+- Mantenha `SERVER_HOSTNAME` vazio.
+- A aplicação assume o modo servidor e utiliza o MySQL local.
+
+**Duas máquinas:**
+- Configure o hostname da máquina servidora em `SERVER_HOSTNAME` nas duas instalações.
+- A máquina cliente encaminha as requisições da API para a máquina servidora pelo hostname.
+- A máquina servidora deve permanecer ligada e acessível pela rede.
+
+A resolução do hostname e as configurações de rede e firewall devem permitir a comunicação pela porta definida em `SERVER_PORT` ou `PORT`.
+
+## Segurança
+
+- Não publique arquivos `.env`, credenciais, tokens JWT ou dados reais do banco.
+- Utilize `.env.example` como modelo de configuração, mantendo valores fictícios.
+- O script `backend/src/scripts/criar-admin.js` solicita os dados do administrador pelo terminal. Execute-o apenas em ambiente confiável.
+- Não inclua dumps com dados reais no repositório público.
+
+## Observações
+
+Este repositório apresenta a estrutura e os arquivos disponibilizados para o projeto. O schema completo do banco de dados não acompanha o pacote publicado, sendo necessário prepará-lo separadamente para executar a aplicação.
