@@ -1,5 +1,20 @@
 # Sistema de Controle de Estoque
 
+## Demonstração online
+
+**[Acessar demonstração do Sistema de Controle de Estoque](https://sistema-controle-estoque-demo.netlify.app)**
+
+A demonstração permite explorar e testar as funcionalidades do sistema utilizando dados fictícios, sem necessidade de instalar o banco de dados ou configurar o backend.
+
+**Credenciais de demonstração:**
+
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Administrador | admin@demo.com | demo123 |
+| Operador | operador@demo.com | demo123 |
+
+As alterações realizadas na demonstração ficam armazenadas localmente no navegador.
+
 Aplicação web acadêmica para gerenciamento de produtos, locais de armazenamento e movimentações de estoque. O sistema possui frontend desenvolvido em React e backend em Node.js com Express, utilizando MySQL para persistência dos dados.
 
 ## Tecnologias utilizadas
